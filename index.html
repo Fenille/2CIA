@@ -1062,6 +1062,37 @@
       .layout-dashboard .banner-box{border-radius:12px;}
       .layout-dashboard main{gap:22px;}
     }
+      /* Brasão da Companhia: alteração exclusivamente visual */
+    .header-left{display:flex;align-items:center;gap:14px;}
+    .header-left .brasao-cia{width:88px;height:78px;object-fit:contain;flex:none;}
+    .header-left .header-text{min-width:0;}
+    @media(max-width:520px){.header-left{gap:8px;}.header-left .brasao-cia{width:54px;height:54px;}}
+  
+    /* Brasões laterais e login: revisão de novembro */
+    #siteConteudo::before,#siteConteudo::after{
+      content:"";position:fixed;top:50%;transform:translateY(-50%);
+      width:var(--brasao-lateral);aspect-ratio:1;
+      background:url('brasao2cia.webp') center/contain no-repeat;
+      pointer-events:none;opacity:.95;
+    }
+    #siteConteudo::before{left:8px;}
+    #siteConteudo::after{right:8px;}
+    @media(min-width:1200px){
+      #siteConteudo{--brasao-lateral:clamp(180px,18vw,390px);}
+      .layout-dashboard .frame{max-width:min(1680px,calc(100vw - 2 * var(--brasao-lateral) - 40px));padding:8px 9px 0;}
+      .layout-dashboard .frame::before{inset:4px;}
+    }
+    @media(max-width:1199px){#siteConteudo::before,#siteConteudo::after{display:none;}}
+    #loginBox{background:radial-gradient(circle at center,#181818,#000 75%);gap:clamp(24px,5vw,90px);overflow:auto;}
+    #loginBox::before{content:"";display:block;flex:0 1 min(52vw,85vh);aspect-ratio:1;
+      background:url('brasao2cia.webp') center/contain no-repeat;pointer-events:none;}
+    #loginBox .login-card{flex:0 1 420px;background:rgba(12,15,21,.96);}
+    @media(max-width:700px){
+      #loginBox{flex-direction:column;gap:12px;}
+      #loginBox::before{flex:0 0 auto;width:min(78vw,40dvh);}
+      #loginBox .login-card{flex:0 0 auto;}
+    }
+    .destaque-slide img{object-fit:contain;}
   </style>
 </head>
 <body class="layout-dashboard">
@@ -1090,10 +1121,12 @@
       <header class="frame-header">
         <div class="header-top-row">
           <div class="header-left">
+            <div class="header-text">
             <h1 class="titulo-sistema">Gestão 2ª Cia do 18º BPM/I</h1>
             <p class="subtitulo-sistema">
               Sistema de gestão operacional e administrativa com acesso controlado.
             </p>
+            </div>
           </div>
           <div class="header-brand">
             <img src="icone-b30d979b12f6.webp" alt="Brasão 18º BPM/I" class="brasao-header">
@@ -1216,16 +1249,12 @@
           <p class="section-sub">Reconhecimento aos policiais e às ações que se destacaram na 2ª Companhia.</p>
           <div class="destaque-banner" id="destaqueSlideshow" role="region" aria-roledescription="carrossel" aria-label="Destaques do mês" tabindex="0">
             <figure class="destaque-slide active">
-              <img src="pm-do-mes.png" alt="Policiais do mês de agosto: CB PM Matheus e CB PM Merchioli" loading="eager">
-              <figcaption class="destaque-caption">Policiais do mês • Agosto 2026</figcaption>
+              <img src="destaque-pm-novembro.webp" alt="Policiais do mês de novembro: CB PM Fernando e SD PM Simões" loading="eager">
+              <figcaption class="destaque-caption">Policiais do mês • Novembro 2026</figcaption>
             </figure>
             <figure class="destaque-slide">
-              <img src="ocorrencia-destaque.png" alt="Ocorrência destaque do mês de agosto: CB PM R. Soares e SD PM Leandro" loading="lazy">
-              <figcaption class="destaque-caption">Ocorrência destaque • Agosto 2026</figcaption>
-            </figure>
-            <figure class="destaque-slide">
-              <img src="icone-711590474049.webp" alt="Policial administrativo do mês: 1º SGT PM Melo" loading="lazy">
-              <figcaption class="destaque-caption">Policial administrativo do mês</figcaption>
+              <img src="destaque-ocorrencia-novembro.webp" alt="Ocorrência destaque do mês de novembro: CB PM Da Silva e SD PM Taimis" loading="lazy">
+              <figcaption class="destaque-caption">Ocorrência destaque • Novembro 2026</figcaption>
             </figure>
 
             <button class="destaque-arrow prev" id="destaquePrev" type="button" aria-label="Destaque anterior">&#10094;</button>
